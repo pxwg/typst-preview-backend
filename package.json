@@ -1,0 +1,17 @@
+{
+  "name": "typsidian-preview-backend",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./mathPreviewModule": "./src/mathPreviewModule.ts",
+    "./mathRenderer": "./src/mathRenderer/index.ts",
+    "./mathSyntax": "./src/mathSyntax/index.ts"
+  },
+  "peerDependencies": {
+    "@myriaddreamin/typst-ts-renderer": "0.7.0-rc2",
+    "@myriaddreamin/typst-ts-web-compiler": "0.7.0-rc2",
+    "@myriaddreamin/typst.ts": "0.7.0-rc2"
+  }
+}
