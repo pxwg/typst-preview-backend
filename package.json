@@ -1,7 +1,8 @@
 {
-  "name": "typsidian-preview-backend",
+  "name": "typst-preview-backend",
   "version": "0.1.0",
   "private": true,
+  "description": "Reusable Typst preview backend for editor integrations",
   "type": "module",
   "exports": {
     ".": "./src/index.ts",
