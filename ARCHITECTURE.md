@@ -9,6 +9,9 @@ It separates preview responsibilities into three independent layers:
 - snippet rendering
 - document replacement orchestration
 
+It does not own editor-time scheduling. Scheduling stays outside the module so
+different editors can apply their own viewport and interaction policies.
+
 ## Layers
 
 ### 1. Rust Syntax Analysis
@@ -45,14 +48,32 @@ produce a stable replacement model:
 
 This is the portability boundary intended for downstream editor adapters.
 
+This layer provides two usage patterns:
+
+- `analyze(...)` for syntax nodes only
+- `analyzeAndRender(...)` for fully rendered replacements
+
+Hosts can also combine `analyze(...)` with `renderNodes(...)` for incremental
+or viewport-aware scheduling.
+
 ## Host Responsibilities
 
 A host application is expected to provide:
 
 - a concrete `MathSyntaxAnalyzer`
 - a concrete environment for worker bundling
+- optional host-side caching policy
 - editor-specific replacement or widget logic
-- optional host-side caching and scheduling policy
+- render timing and scheduling policy
+
+That means the host or editor decides things like:
+
+- whether to render only visible nodes
+- whether to debounce during typing
+- when to discard stale results
+- how to map replacements onto editor primitives
+
+The backend only guarantees consistent syntax and render outputs.
 
 ## Non-Goals
 
@@ -62,5 +83,6 @@ This repository does not currently aim to provide:
 - a Tauri app
 - a CodeMirror-specific adapter package
 - end-user document export orchestration
+- a universal scheduling policy for all editors
 
 Those belong in host applications or separate adapter packages.

@@ -7,7 +7,7 @@ export interface MathSyntaxNode {
   contentHash: string;
 }
 
-export interface TypstAstNode {
+export interface MathSyntaxTransportNode {
   range_id: string;
   type: string;
   from: number;
@@ -19,16 +19,4 @@ export interface TypstAstNode {
 
 export interface MathSyntaxAnalyzer {
   analyze(source: string): Promise<MathSyntaxNode[]>;
-}
-
-export function toTypstAstNodeLike(node: MathSyntaxNode) {
-  return {
-    range_id: node.id,
-    type: "equation" as const,
-    from: node.from,
-    to: node.to,
-    snippet: node.snippet,
-    is_block: node.isBlock,
-    content_hash: node.contentHash,
-  };
 }
