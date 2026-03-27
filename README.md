@@ -10,6 +10,12 @@ needed by any Typst editor preview implementation:
 - A document-level orchestration layer that turns source text into structured
   replacements with `svg + metrics`
 
+<div align="center">
+  <img width="562" height="556" alt="Exampele" src="https://github.com/user-attachments/assets/e9ffbcdf-2044-44a3-80e9-b485e1515688" />
+  <br />
+  <p>Exampele: Use this backend in CodeMirror6</p>
+</div>
+
 The intended split is:
 
 - this module owns parsing contracts, render contracts, and SVG production
