@@ -11,4 +11,7 @@ pub use hash::hash_snippet;
 pub use render::{render_math, render_math_batch};
 pub use types::{
     DisplayMode, MathSpan, RenderMathInput, RenderStyle, RenderedMath, RenderedMathBatchItem,
+    TextSpan,
 };
+
+pub use ast::parse_body_text_spans;
